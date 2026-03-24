@@ -2,15 +2,18 @@ import React, { useState } from 'react';
 import { ReactLenis } from '@studio-freight/react-lenis';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Stats from './components/Stats';
 import About from './components/About';
 import PopOut from './components/PopOut';
-import Stats from './components/Stats';
 import Programs from './components/Programs';
 import Transformation from './components/Transformation';
 import WorkoutsSwipe from './components/WorkoutsSwipe';
 import Trainers from './components/Trainers';
 import Testimonials from './components/Testimonials';
 import Pricing from './components/Pricing';
+import FAQ from './components/FAQ';
+import EmailCTA from './components/EmailCTA';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
 import IntroBlast from './components/IntroBlast';
 import CustomCursor from './components/CustomCursor';
@@ -40,6 +43,9 @@ function App() {
 					<Trainers />
 					<Testimonials />
 					<Pricing />
+					<FAQ />
+					<EmailCTA />
+					<Contact />
 				</main>
 				<Footer />
 			</ReactLenis>

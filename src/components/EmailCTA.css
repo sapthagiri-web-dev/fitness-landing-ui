@@ -1,0 +1,176 @@
+/* EmailCTA.css */
+.email-cta {
+	position: relative;
+	background: #060606;
+	padding: 8rem 0;
+	overflow: hidden;
+}
+
+.cta-orb {
+	position: absolute;
+	border-radius: 50%;
+	pointer-events: none;
+	filter: blur(80px);
+	animation: orb-pulse 6s ease-in-out infinite alternate;
+}
+
+.cta-orb-1 {
+	width: 600px;
+	height: 600px;
+	background: radial-gradient(circle, rgba(255, 174, 0, 0.15), transparent 70%);
+	top: -150px;
+	left: -100px;
+}
+
+.cta-orb-2 {
+	width: 500px;
+	height: 500px;
+	background: radial-gradient(circle, rgba(255, 107, 53, 0.1), transparent 70%);
+	bottom: -100px;
+	right: -80px;
+	animation-delay: 3s;
+}
+
+@keyframes orb-pulse {
+	from {
+		transform: scale(1);
+		opacity: 0.7;
+	}
+	to {
+		transform: scale(1.2);
+		opacity: 1;
+	}
+}
+
+.cta-inner {
+	display: flex;
+	justify-content: center;
+	position: relative;
+	z-index: 2;
+}
+
+.cta-content {
+	max-width: 700px;
+	text-align: center;
+}
+
+.cta-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-size: 0.8rem;
+	letter-spacing: 0.25em;
+	font-weight: 700;
+	color: var(--accent-neon);
+	text-transform: uppercase;
+	margin-bottom: 1.5rem;
+	background: rgba(255, 174, 0, 0.08);
+	border: 1px solid rgba(255, 174, 0, 0.2);
+	padding: 0.4rem 1rem;
+	border-radius: 100px;
+}
+
+.cta-headline {
+	font-size: clamp(3rem, 7vw, 6rem);
+	font-weight: 900;
+	line-height: 1;
+	margin-bottom: 1.5rem;
+	letter-spacing: -2px;
+}
+
+.cta-sub {
+	font-size: 1.1rem;
+	color: rgba(255, 255, 255, 0.55);
+	line-height: 1.7;
+	margin-bottom: 3rem;
+}
+
+/* Form */
+.cta-form {
+	width: 100%;
+}
+
+.cta-input-wrap {
+	display: flex;
+	gap: 0;
+	max-width: 560px;
+	margin: 0 auto;
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 14px;
+	overflow: hidden;
+	transition:
+		border-color 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+.cta-input-wrap:focus-within {
+	border-color: rgba(255, 174, 0, 0.5);
+	box-shadow: 0 0 30px rgba(255, 174, 0, 0.1);
+}
+
+.cta-input {
+	flex: 1;
+	background: transparent;
+	border: none;
+	outline: none;
+	padding: 1.1rem 1.5rem;
+	font-size: 1rem;
+	color: #fff;
+	font-family: inherit;
+}
+
+.cta-input::placeholder {
+	color: rgba(255, 255, 255, 0.3);
+}
+
+.cta-submit {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 1rem 1.8rem;
+	background: var(--accent-neon);
+	color: #000;
+	border: none;
+	font-size: 0.9rem;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+	cursor: pointer;
+	white-space: nowrap;
+	font-family: inherit;
+	transition:
+		background 0.2s ease,
+		opacity 0.2s ease;
+}
+
+.cta-submit:hover {
+	opacity: 0.85;
+}
+
+.cta-note {
+	margin-top: 1rem;
+	font-size: 0.8rem;
+	color: rgba(255, 255, 255, 0.3);
+}
+
+.cta-success {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	padding: 1.5rem 2rem;
+	background: rgba(16, 185, 129, 0.1);
+	border: 1px solid rgba(16, 185, 129, 0.3);
+	border-radius: 14px;
+	max-width: 560px;
+	margin: 0 auto;
+}
+
+.success-icon {
+	font-size: 1.5rem;
+}
+.cta-success p {
+	margin: 0;
+	color: #10b981;
+	font-weight: 600;
+}

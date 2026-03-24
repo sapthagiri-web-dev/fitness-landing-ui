@@ -56,6 +56,25 @@
 	color: var(--text-primary);
 }
 
+.nav-link.active {
+	color: var(--accent-neon);
+}
+
+.nav-link {
+	position: relative;
+}
+
+.nav-indicator {
+	position: absolute;
+	bottom: -4px;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: var(--accent-neon);
+	border-radius: 2px;
+	box-shadow: 0 0 8px rgba(255, 174, 0, 0.6);
+}
+
 .mobile-only {
 	display: none;
 }
