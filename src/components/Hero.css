@@ -1,0 +1,94 @@
+/* Hero.css */
+.hero {
+	position: relative;
+	height: 100vh;
+	width: 100vw;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+}
+
+.hero-bg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+}
+
+.hero-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center; /* Better centering for desktop */
+	filter: contrast(1.1); /* Removed grayscale and lowered contrast for clarity */
+}
+
+/* Reduced heavy vignetting so the background is much more visible */
+.hero-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background:
+		linear-gradient(
+			to right,
+			rgba(5, 5, 5, 0.7) 0%,
+			rgba(5, 5, 5, 0.1) 50%,
+			rgba(5, 5, 5, 0.7) 100%
+		),
+		radial-gradient(circle at center, transparent 0%, rgba(5, 5, 5, 0.5) 100%);
+	z-index: 2;
+}
+
+.hero-bottom-fade {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 250px;
+	background: linear-gradient(to top, var(--bg-primary) 0%, transparent 100%);
+	z-index: 4;
+}
+
+.hero-content-wrapper {
+	position: relative;
+	z-index: 5;
+	width: 100%;
+}
+
+.hero-content h1 {
+	font-size: clamp(4rem, 12vw, 12rem);
+	margin: 0;
+	text-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+.hero-subtitle {
+	font-size: clamp(1rem, 2vw, 1.4rem);
+	max-width: 600px;
+	color: #d9d9d9;
+	margin-top: 2rem;
+	margin-bottom: 3rem;
+	line-height: 1.5;
+	text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero-actions {
+	display: flex;
+	gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+	.hero-overlay {
+		background: linear-gradient(
+			to bottom,
+			rgba(5, 5, 5, 0.2) 0%,
+			rgba(5, 5, 5, 0.95) 80%
+		);
+	}
+	.hero-content-wrapper {
+		padding-top: 30vh;
+	}
+}

@@ -1,0 +1,81 @@
+.trainers {
+	background-color: var(--bg-secondary);
+}
+
+.trainers-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 3rem;
+	margin-top: 4rem;
+}
+
+.trainer-card {
+	text-align: center;
+}
+
+.trainer-img-container {
+	position: relative;
+	overflow: hidden;
+	border-radius: 12px;
+	margin-bottom: 1.5rem;
+	aspect-ratio: 3/4;
+}
+
+.trainer-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform var(--transition-slow);
+	filter: grayscale(100%);
+}
+
+.trainer-card:hover .trainer-img {
+	transform: scale(1.05);
+	filter: grayscale(0%);
+}
+
+.trainer-socials {
+	position: absolute;
+	bottom: -50px;
+	left: 0;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+	padding: 1rem;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+	transition: bottom var(--transition-fast);
+}
+
+.trainer-card:hover .trainer-socials {
+	bottom: 0;
+}
+
+.social-icon {
+	background: var(--accent-neon);
+	color: #000;
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	transition: transform var(--transition-fast);
+}
+
+.social-icon:hover {
+	transform: scale(1.1);
+	background: #fff;
+}
+
+.trainer-info h3 {
+	font-size: 1.4rem;
+	margin-bottom: 0.25rem;
+}
+
+.trainer-info p {
+	font-weight: 600;
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}

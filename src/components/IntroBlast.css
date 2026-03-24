@@ -1,0 +1,37 @@
+/* IntroBlast.css */
+.intro-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background-color: #000;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.blast-image {
+	position: absolute;
+	width: clamp(400px, 80vw, 1200px);
+	height: clamp(500px, 85vh, 1200px);
+	object-fit: cover;
+	filter: grayscale(100%) contrast(1.5);
+}
+
+.blast-text-wrapper {
+	position: absolute;
+	z-index: 2;
+	mix-blend-mode: exclusion;
+}
+
+.blast-text {
+	font-size: clamp(4rem, 15vw, 15rem);
+	color: #fff;
+	font-weight: 900;
+	letter-spacing: -0.05em;
+	margin: 0;
+}

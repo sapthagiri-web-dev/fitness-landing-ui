@@ -1,0 +1,250 @@
+/* Programs.css */
+.programs {
+	background: #080808;
+	position: relative;
+	overflow: hidden;
+}
+
+/* Ambient glow behind the accordion */
+.programs::before {
+	content: '';
+	position: absolute;
+	top: 30%;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 900px;
+	height: 400px;
+	background: radial-gradient(
+		ellipse,
+		rgba(255, 174, 0, 0.07) 0%,
+		transparent 70%
+	);
+	pointer-events: none;
+	filter: blur(60px);
+}
+
+.programs-header {
+	margin-bottom: 4rem;
+}
+
+.programs-eyebrow {
+	font-size: 0.8rem;
+	letter-spacing: 0.3em;
+	color: var(--accent-neon);
+	font-weight: 700;
+	margin-bottom: 0.5rem;
+}
+
+/* ── Accordion Grid ─────────────────────────────────────────── */
+.accordion-grid {
+	display: flex;
+	gap: 0.75rem;
+	height: 580px;
+	width: 100%;
+}
+
+.accordion-card {
+	position: relative;
+	flex: 1; /* All cards share equal width when collapsed */
+	border-radius: 16px;
+	overflow: hidden;
+	cursor: pointer;
+	transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+	border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Active card expands */
+.accordion-card.is-active {
+	flex: 5; /* 5× wider than each sibling */
+	border-color: rgba(var(--accent), 0.3);
+	box-shadow:
+		0 0 60px rgba(0, 0, 0, 0.8),
+		0 0 30px rgba(255, 174, 0, 0.08);
+}
+
+/* ── Background image ───────────────────────────────────────── */
+.acc-bg {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+
+.acc-bg img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.6s ease;
+	filter: grayscale(40%);
+}
+
+.accordion-card.is-active .acc-bg img {
+	transform: scale(1.04);
+	filter: grayscale(0%);
+}
+
+.acc-overlay {
+	position: absolute;
+	inset: 0;
+}
+
+/* ── Vertical collapsed tag ─────────────────────────────────── */
+.acc-tag {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%) rotate(-90deg);
+	white-space: nowrap;
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.25em;
+	text-transform: uppercase;
+	opacity: 1;
+	transition: opacity 0.3s ease;
+	z-index: 3;
+}
+
+.accordion-card.is-active .acc-tag {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* ── Content container (bottom of card) ─────────────────────── */
+.acc-content {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 2rem;
+}
+
+.acc-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 12px;
+	border: 1px solid;
+	margin-bottom: 1.2rem;
+	backdrop-filter: blur(8px);
+	opacity: 0;
+	transform: translateY(10px);
+	transition:
+		opacity 0.3s ease 0.1s,
+		transform 0.3s ease 0.1s;
+}
+
+.accordion-card.is-active .acc-icon {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Expanded content block */
+.acc-expanded {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+.acc-title {
+	font-size: clamp(1.8rem, 2.5vw, 3rem);
+	font-weight: 900;
+	color: #fff;
+	margin: 0 0 0.7rem;
+	line-height: 1;
+}
+
+.acc-desc {
+	font-size: 0.95rem;
+	color: rgba(255, 255, 255, 0.65);
+	line-height: 1.6;
+	margin-bottom: 1.5rem;
+	max-width: 420px;
+}
+
+.acc-stats {
+	display: flex;
+	gap: 2rem;
+	margin-bottom: 2rem;
+}
+
+.acc-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+}
+
+.acc-stat-val {
+	font-size: 1.8rem;
+	font-weight: 900;
+	line-height: 1;
+}
+
+.acc-stat-label {
+	font-size: 0.7rem;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.45);
+	font-weight: 600;
+}
+
+.acc-btn {
+	display: inline-block;
+	padding: 0.7rem 1.8rem;
+	border: 1px solid;
+	border-radius: 6px;
+	font-size: 0.85rem;
+	font-weight: 800;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	text-decoration: none;
+	width: fit-content;
+	backdrop-filter: blur(6px);
+	background: rgba(255, 255, 255, 0.04);
+	transition:
+		background 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+.acc-btn:hover {
+	background: rgba(255, 255, 255, 0.1);
+	box-shadow: 0 0 20px rgba(255, 174, 0, 0.2);
+}
+
+/* Collapsed title at bottom */
+.acc-collapsed-title {
+	font-size: 0.8rem;
+	font-weight: 700;
+	color: rgba(255, 255, 255, 0.5);
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	margin: 0;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	align-self: center;
+	opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+	.accordion-grid {
+		flex-direction: column;
+		height: auto;
+	}
+	.accordion-card {
+		height: 100px;
+		flex: none;
+	}
+	.accordion-card.is-active {
+		height: 480px;
+		flex: none;
+	}
+	.acc-tag {
+		transform: translate(-50%, -50%);
+	}
+	.acc-collapsed-title {
+		writing-mode: horizontal-tb;
+		transform: none;
+	}
+}

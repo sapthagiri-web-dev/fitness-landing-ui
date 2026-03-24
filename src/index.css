@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap');
+
+:root {
+	--bg-primary: #030303;
+	--bg-secondary: #0a0a0a;
+	--text-primary: #ffffff;
+	--text-secondary: #737373;
+	--accent-neon: #ffae00; /* Fierce golden/orange to fit the Arnold classic aesthetic */
+	--accent-hover: #ffc44d;
+	--card-bg: rgba(255, 255, 255, 0.02);
+	--border-color: rgba(255, 255, 255, 0.05);
+
+	--transition-fast: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+	--transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Outfit', sans-serif;
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	overflow-x: hidden;
+	line-height: 1.4;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Global noise texture for gritty feel */
+.noise-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	pointer-events: none;
+	z-index: 9999;
+	opacity: 0.06;
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: -0.04em;
+	line-height: 0.85;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+}
+
+.container {
+	max-width: 1400px; /* Wider for monumental feel */
+	margin: 0 auto;
+	padding: 0 2rem;
+}
+
+/* Text Masking utility for reveals */
+.text-mask {
+	overflow: hidden;
+	display: inline-block;
+	vertical-align: bottom;
+}
+
+.text-gradient {
+	background: linear-gradient(180deg, #ffffff 0%, #737373 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.text-neon {
+	color: var(--accent-neon);
+}
+
+.btn-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background-color: var(--accent-neon);
+	color: #000;
+	padding: 1.2rem 2.5rem;
+	font-weight: 800;
+	font-size: 1rem;
+	text-transform: uppercase;
+	border: none;
+	cursor: pointer;
+	transition: all var(--transition-fast);
+	border-radius: 0; /* Sharp edges for raw feel */
+	text-decoration: none;
+	letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+	background-color: var(--accent-hover);
+	transform: translateY(-2px);
+	box-shadow: 0 10px 30px rgba(255, 174, 0, 0.3);
+}
+
+.btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background-color: transparent;
+	color: var(--text-primary);
+	padding: 1.2rem 2.5rem;
+	font-weight: 800;
+	font-size: 1rem;
+	text-transform: uppercase;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	cursor: pointer;
+	transition: all var(--transition-fast);
+	border-radius: 0;
+	letter-spacing: 1px;
+}
+
+.btn-secondary:hover {
+	border-color: var(--text-primary);
+	background-color: var(--text-primary);
+	color: var(--bg-primary);
+}
+
+.section-padding {
+	padding: 10rem 0; /* Massive padding */
+}
+
+@media (max-width: 768px) {
+	.section-padding {
+		padding: 6rem 0;
+	}
+}
