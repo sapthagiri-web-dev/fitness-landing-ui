@@ -1,0 +1,49 @@
+/* WhatsApp.css */
+.whatsapp-btn {
+	position: fixed;
+	bottom: 2rem;
+	right: 2rem;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: #25d366;
+	color: #fff;
+	border-radius: 50px;
+	padding: 0.75rem 1.2rem;
+	text-decoration: none;
+	font-size: 0.85rem;
+	font-weight: 700;
+	box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+	transition: all 0.3s ease;
+	animation: wa-pulse 3s infinite;
+}
+
+.whatsapp-btn:hover {
+	transform: translateY(-3px) scale(1.03);
+	box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+}
+
+.wa-text {
+	white-space: nowrap;
+}
+
+@keyframes wa-pulse {
+	0%,
+	100% {
+		box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+	}
+	50% {
+		box-shadow: 0 4px 35px rgba(37, 211, 102, 0.7);
+	}
+}
+
+@media (max-width: 480px) {
+	.wa-text {
+		display: none;
+	}
+	.whatsapp-btn {
+		padding: 0.85rem;
+		border-radius: 50%;
+	}
+}

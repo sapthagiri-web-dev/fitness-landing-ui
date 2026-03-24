@@ -1,0 +1,107 @@
+/* Transformation.css */
+.transformation-section {
+	background: #0a0a0a;
+	overflow: hidden;
+}
+
+.compare-wrapper {
+	position: relative;
+	width: 100%;
+	max-width: 1000px;
+	margin: 0 auto;
+	height: clamp(380px, 55vw, 640px);
+	overflow: hidden;
+	border-radius: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	cursor: col-resize;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+	user-select: none;
+}
+
+.compare-img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.compare-before-clip {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	overflow: hidden;
+	z-index: 2;
+}
+
+.compare-before-clip .compare-img {
+	/* keep full size so it doesn't distort when clipped */
+	width: calc(1000px);
+	max-width: none;
+}
+
+/* Divider */
+.compare-handle {
+	position: absolute;
+	top: 0;
+	height: 100%;
+	transform: translateX(-50%);
+	z-index: 5;
+	pointer-events: none;
+}
+
+.handle-line {
+	width: 2px;
+	height: 100%;
+	background: #fff;
+	margin: 0 auto;
+	box-shadow: 0 0 10px rgba(255, 174, 0, 0.6);
+}
+
+.handle-circle {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 48px;
+	height: 48px;
+	background: var(--accent-neon);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	font-size: 0.7rem;
+	color: #000;
+	font-weight: bold;
+	box-shadow: 0 0 20px rgba(255, 174, 0, 0.6);
+}
+
+/* Labels */
+.compare-label-before,
+.compare-label-after {
+	position: absolute;
+	top: 1.5rem;
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.2em;
+	padding: 0.35rem 0.9rem;
+	border-radius: 100px;
+	z-index: 6;
+}
+
+.compare-label-before {
+	left: 1.5rem;
+	background: rgba(0, 0, 0, 0.7);
+	color: rgba(255, 255, 255, 0.7);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.compare-label-after {
+	right: 1.5rem;
+	background: var(--accent-neon);
+	color: #000;
+}

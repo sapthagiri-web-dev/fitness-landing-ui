@@ -1,0 +1,15 @@
+/* ScrollProgress.css */
+.scroll-progress-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #ffae00, #ff6b35);
+	box-shadow:
+		0 0 10px rgba(255, 174, 0, 0.7),
+		0 0 4px rgba(255, 174, 0, 0.5);
+	z-index: 99997;
+	pointer-events: none;
+	transition: width 0.05s linear;
+	border-radius: 0 2px 2px 0;
+}
