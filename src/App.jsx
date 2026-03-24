@@ -7,6 +7,7 @@ import About from './components/About';
 import PopOut from './components/PopOut';
 import Programs from './components/Programs';
 import Transformation from './components/Transformation';
+import VideoReel from './components/VideoReel';
 import WorkoutsSwipe from './components/WorkoutsSwipe';
 import Trainers from './components/Trainers';
 import Testimonials from './components/Testimonials';
@@ -19,6 +20,7 @@ import IntroBlast from './components/IntroBlast';
 import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
 import WhatsApp from './components/WhatsApp';
+import BackToTop from './components/BackToTop';
 
 function App() {
 	const [introDone, setIntroDone] = useState(false);
@@ -28,6 +30,7 @@ function App() {
 			<CustomCursor />
 			<ScrollProgress />
 			<WhatsApp />
+			<BackToTop />
 			{!introDone && <IntroBlast onComplete={() => setIntroDone(true)} />}
 			<ReactLenis root options={{ lerp: 0.05, duration: 1.5, smoothTouch: true }}>
 				<div className="noise-overlay"></div>
@@ -39,6 +42,7 @@ function App() {
 					<PopOut />
 					<Programs />
 					<Transformation />
+					<VideoReel />
 					<WorkoutsSwipe />
 					<Trainers />
 					<Testimonials />

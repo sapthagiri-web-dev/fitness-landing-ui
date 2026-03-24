@@ -1,6 +1,8 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import Particles from './Particles';
+import ScrambleText from './ScrambleText';
 import './Hero.css';
 
 const Hero = () => {
@@ -26,6 +28,9 @@ const Hero = () => {
 					className="hero-image"
 				/>
 			</motion.div>
+
+			{/* Floating gold particles over the hero */}
+			<Particles count={45} />
 
 			<div className="container hero-content-wrapper">
 				<motion.div
